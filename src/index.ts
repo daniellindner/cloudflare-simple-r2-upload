@@ -98,6 +98,14 @@ export default {
       );
     }
 
+    // Handle root route for health check
+    if (url.pathname === "/" && request.method === "GET") {
+      return new Response(JSON.stringify({ status: "ok" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
     // Handle GET /upload-url endpoint
     if (url.pathname === "/upload-url" && request.method === "GET") {
       const userId = url.searchParams.get("userId");

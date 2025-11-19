@@ -1,6 +1,6 @@
 R2_ACCESS_KEY_ID=xxx
 R2_SECRET_ACCESS_KEY=xxx
 R2_ACCOUNT_ID=xxx
-R2_BUCKET_NAME=shadeshift_upload_1
+R2_BUCKET_NAME=your-bucket-name
 API_KEY=xxx
 

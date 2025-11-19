@@ -9,6 +9,7 @@ A minimal Cloudflare Worker that provides an API endpoint to generate pre-signed
 - User ID-based file organization (hashed for privacy)
 - Timestamp-based unique file paths to support multiple uploads per user
 - Simple GET API endpoint
+- Health check endpoint
 
 ## Prerequisites
 
@@ -77,6 +78,12 @@ The worker will be available at `http://localhost:8787`
 
 ## API Usage
 
+### Health Check
+
+**Endpoint:** `GET /`
+
+**Response:** `{"status": "ok"}`
+
 ### Generate Upload URL
 
 **Endpoint:** `GET /upload-url`
@@ -120,7 +127,7 @@ This project uses the **S3-compatible API** with credentials rather than R2 bind
 
 ### R2 Bindings
 - **What they are**: Direct access to R2 buckets from Workers without credentials
-- **How to use**: Access via `env.BINDING_NAME` (e.g., `env.shadeshift_upload_1`)
+- **How to use**: Access via `env.BINDING_NAME` (e.g., `env.R2_BUCKET`)
 - **When to use**: Direct read/write operations from your Worker code
 - **Limitation**: Cannot generate pre-signed URLs
 
@@ -178,4 +185,3 @@ npm run deploy
 ## License
 
 ISC
-
